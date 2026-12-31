@@ -1,285 +1,151 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عالم التلوين والقصص التفاعلية</title>
-    <style>
-        :root {
-            --primary: #FF6B6B;
-            --secondary: #4ECDC4;
-            --accent: #FFE66D;
-            --dark: #2C3E50;
-            --light: #F7F9FC;
-        }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
-        body { margin: 0; padding: 0; background-color: var(--light); color: var(--dark); text-align: center; }
-        
-        header { background: linear-gradient(135deg, var(--primary), #FF8E53); color: white; padding: 15px 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        header h1 { margin: 0; font-size: 1.5rem; }
-        header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
-
-        /* تبويبات القصص */
-        .stories-nav { display: flex; justify-content: center; gap: 8px; padding: 12px 10px; background: white; overflow-x: auto; border-bottom: 2px solid #eee; }
-        .story-btn { padding: 10px 15px; border: 2px solid var(--secondary); background: white; color: var(--dark); border-radius: 25px; font-weight: bold; font-size: 0.9rem; cursor: pointer; white-space: nowrap; transition: 0.3s; }
-        .story-btn.active { background: var(--secondary); color: white; box-shadow: 0 3px 8px rgba(78, 205, 196, 0.4); }
-
-        /* أرقام الصفحات */
-        .pages-nav { display: flex; justify-content: center; gap: 8px; padding: 10px; flex-wrap: wrap; }
-        .page-btn { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #ddd; background: white; font-weight: bold; font-size: 1rem; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; }
-        .page-btn.active { border-color: var(--primary); background: var(--primary); color: white; transform: scale(1.1); }
-        .page-btn.locked::after { content: '🔒'; font-size: 0.7rem; position: absolute; bottom: -4px; right: -4px; background: white; border-radius: 50%; padding: 1px; }
-
-        /* منطقة التلوين */
-        .workspace { max-width: 600px; margin: 10px auto; padding: 0 10px; }
-        .canvas-container { background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); padding: 10px; position: relative; border: 3px solid var(--accent); }
-        svg { width: 100%; height: auto; max-height: 360px; touch-action: manipulation; background: #fff; border-radius: 10px; }
-        svg path, svg circle, svg rect, svg ellipse, svg polygon { cursor: pointer; transition: fill 0.15s; stroke: #222; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-        
-        .story-text { background: #FFF9E6; padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 1.05rem; line-height: 1.5; border-right: 4px solid var(--accent); font-weight: 500; }
-
-        /* شاشة القفل */
-        .lock-overlay { display: none; background: rgba(255, 255, 255, 0.96); border-radius: 15px; padding: 25px 15px; border: 3px dashed var(--primary); margin-top: 10px; }
-        .lock-overlay h2 { color: var(--primary); margin-top: 0; }
-        .price-tag { background: var(--accent); padding: 8px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin: 10px 0; font-size: 0.95rem; }
-        .code-input { padding: 12px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 10px; width: 70%; max-width: 220px; text-align: center; text-transform: uppercase; margin: 10px 0; }
-        .btn-unlock { padding: 12px 20px; background: var(--secondary); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; }
-        .btn-whatsapp { display: inline-block; margin-top: 15px; padding: 12px 20px; background: #25D366; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
-
-        /* لوحة الألوان والأدوات */
-        .toolbar { margin-top: 15px; background: white; padding: 12px; border-radius: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
-        .colors { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-        .color-swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
-        .color-swatch.active { transform: scale(1.2); border-color: var(--dark); }
-        .actions { display: flex; justify-content: center; gap: 10px; }
-        .action-btn { padding: 8px 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; background: #eee; color: var(--dark); font-size: 0.9rem; }
-        .action-btn.save { background: var(--primary); color: white; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مكتبة القصص والتلوين</title>
+<style>
+:root{--p:#FF6B6B;--s:#4ECDC4;--a:#FFE66D;--d:#2C3E50;--l:#F7F9FC}
+*{box-sizing:border-box;font-family:sans-serif;user-select:none}
+body{margin:0;background:var(--l);color:var(--d);text-align:center}
+header{background:linear-gradient(135deg,var(--p),#FF8E53);color:#fff;padding:15px 10px}
+header h1{margin:0;font-size:1.4rem}
+.s-nav{display:flex;justify-content:center;gap:8px;padding:10px;background:#fff;overflow-x:auto;border-bottom:2px solid #eee}
+.s-btn{padding:8px 14px;border:2px solid var(--s);background:#fff;color:var(--d);border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.s-btn.active{background:var(--s);color:#fff}
+.p-nav{display:flex;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap}
+.p-btn{width:40px;height:40px;border-radius:50%;border:2px solid #ddd;background:#fff;font-weight:bold;cursor:pointer;position:relative}
+.p-btn.active{border-color:var(--p);background:var(--p);color:#fff}
+.p-btn.locked::after{content:'🔒';font-size:.7rem;position:absolute;bottom:-4px;right:-4px;background:#fff;border-radius:50%}
+.box{max-width:550px;margin:10px auto;padding:0 10px}
+.canvas{background:#fff;border-radius:15px;padding:10px;border:3px solid var(--a);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+svg{width:100%;height:auto;max-height:340px;background:#fff}
+svg *{cursor:pointer;stroke:#222;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.txt{background:#FFF9E6;padding:12px;border-radius:10px;margin-top:10px;font-size:1rem;border-right:4px solid var(--a)}
+.lock{display:none;background:#fff;border-radius:15px;padding:20px;border:3px dashed var(--p);margin-top:10px}
+.tag{background:var(--a);padding:8px 14px;border-radius:15px;font-weight:bold;display:inline-block;margin:8px 0;font-size:.9rem}
+.inp{padding:10px;font-size:1.1rem;border:2px solid #ccc;border-radius:10px;width:65%;text-align:center;text-transform:uppercase}
+.btn{padding:10px 18px;background:var(--s);color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.wa{display:inline-block;margin-top:12px;padding:10px 18px;background:#25D366;color:#fff;text-decoration:none;border-radius:20px;font-weight:bold}
+.tools{margin-top:12px;background:#fff;padding:12px;border-radius:15px}
+.cols{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.col{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.col.active{transform:scale(1.2);border-color:var(--d)}
+.acts{display:flex;justify-content:center;gap:8px}
+.abtn{padding:8px 12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;background:#eee}
+.abtn.save{background:var(--p);color:#fff}
+</style>
 </head>
 <body>
-
-<header>
-    <h1>🎨 مكتبة القصص والتلوين</h1>
-    <p>اختر قصتك المفضلة وابدأ التلوين!</p>
-</header>
-
-<div class="stories-nav" id="storiesNav"></div>
-<div class="pages-nav" id="pagesNav"></div>
-
-<div class="workspace">
-    <!-- منطقة الرسم التفاعلي -->
-    <div id="coloringArea">
-        <div class="canvas-container" id="svgContainer"></div>
-        <div class="story-text" id="storyText"></div>
-
-        <div class="toolbar">
-            <div class="colors" id="colorPalette"></div>
-            <div class="actions">
-                <button class="action-btn" onclick="setEraser()">🧽 ممحاة</button>
-                <button class="action-btn" onclick="resetCurrentPage()">🔄 مسح الصفحة</button>
-                <button class="action-btn save" onclick="downloadArt()">📸 حفظ الرسمة</button>
-            </div>
-        </div>
+<header><h1>🎨 مكتبة القصص والتلوين</h1></header>
+<div class="s-nav" id="sNav"></div>
+<div class="p-nav" id="pNav"></div>
+<div class="box">
+  <div id="cArea">
+    <div class="canvas" id="svgBox"></div>
+    <div class="txt" id="sTxt"></div>
+    <div class="tools">
+      <div class="cols" id="cPal"></div>
+      <div class="acts">
+        <button class="abtn" onclick="selCol('#FFFFFF')">🧽 ممحاة</button>
+        <button class="abtn" onclick="rstPage()">🔄 مسح</button>
+        <button class="abtn save" onclick="dlArt()">📸 حفظ</button>
+      </div>
     </div>
-
-    <!-- شاشة القفل للصفحات المدفوعة -->
-    <div class="lock-overlay" id="lockOverlay">
-        <h2>🔒 هذه الصفحة مقفولة</h2>
-        <p id="lockDesc">لقد استمتعت بأول صفحتين مجاناً! لفتح باقي صفحات القصة (من 3 إلى 6):</p>
-        <div class="price-tag" id="priceInfo">سعر القصة: 20 ج.م | أو الباقة الشاملة لكل القصص: 50 ج.م</div>
-        <br>
-        <input type="text" id="activationCode" class="code-input" placeholder="أدخل كود التفعيل">
-        <button class="btn-unlock" onclick="verifyCode()">تفعيل</button>
-        <p id="errorMsg" style="color: red; font-size: 0.9rem; display: none;">❌ الكود غير صحيح، تأكد من الحروف.</p>
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
-        <p style="font-size: 0.9rem; margin-bottom: 5px;">ليس لديك كود؟ اطلبه الآن عبر واتساب (الدفع إنستا باي أو فودافون كاش):</p>
-        <a id="waLink" href="#" target="_blank" class="btn-whatsapp">💬 اطلب الكود عبر واتساب</a>
-    </div>
+  </div>
+  <div class="lock" id="lBox">
+    <h2 style="color:var(--p);margin:0">🔒 صفحة مقفولة</h2>
+    <p>استمتعت بأول صفحتين مجاناً! لفتح باقي القصة (3 إلى 6):</p>
+    <div class="tag">القصة: 20 ج.م | الباقة الشاملة: 50 ج.م</div><br>
+    <input type="text" id="cInp" class="inp" placeholder="أدخل الكود">
+    <button class="btn" onclick="chkCode()">تفعيل</button>
+    <p id="err" style="color:red;display:none">❌ كود غير صحيح</p>
+    <hr style="border:0;border-top:1px solid #eee;margin:15px 0">
+    <a id="wa" href="#" target="_blank" class="wa">💬 اطلب الكود عبر واتساب</a>
+  </div>
 </div>
-
 <script>
-    // بيانات التواصل (عدل الرقم وحساب إنستا باي هنا)
-    const WHATSAPP_NUMBER = "201000000000"; 
-    const INSTAPAY_INFO = "username@instapay";
-    const VIP_CODE = "VIP50"; // كود يفتح كل القصص
+const WA="201000000000",VIP="VIP50";
+const COLS=['#FF595E','#FF924C','#FFCA3A','#8AC926','#1982C4','#6A4C93','#FF85A1','#A0522D','#808080','#222222'];
+let curCol=COLS[0],sIdx=0,pIdx=0;
+let unl=JSON.parse(localStorage.getItem('unl')||'[]');
+let sav=JSON.parse(localStorage.getItem('sav')||'{}');
 
-    // الألوان المتاحة
-    const COLORS = ['#FF595E', '#FF924C', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93', '#FF85A1', '#A0522D', '#808080', '#222222', '#FFFFFF'];
-    let selectedColor = COLORS[0];
+const DATA=[
+{id:"arnoob",t:"🐰 أرنوب في الغابة",c:"ARNOOB20",p:[
+{tx:"1. استيقظ أرنوب الصغير متحمساً للبحث عن الجزرة الذهبية.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><circle cx="330" cy="50" r="28" fill="#fff"/><ellipse cx="180" cy="100" rx="12" ry="42" fill="#fff"/><ellipse cx="220" cy="100" rx="12" ry="42" fill="#fff"/><circle cx="200" cy="155" r="35" fill="#fff"/><ellipse cx="200" cy="220" rx="40" ry="42" fill="#fff"/><circle cx="188" cy="148" r="4" fill="#222"/><circle cx="212" cy="148" r="4" fill="#222"/></svg>`},
+{tx:"2. قابل أرنوب الفراشة الملونة التي دلّته على الطريق.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><ellipse cx="155" cy="120" rx="45" ry="28" fill="#fff"/><ellipse cx="245" cy="120" rx="45" ry="28" fill="#fff"/><ellipse cx="160" cy="170" rx="35" ry="24" fill="#fff"/><ellipse cx="240" cy="170" rx="35" ry="24" fill="#fff"/><rect x="193" y="90" width="14" height="100" rx="7" fill="#fff"/></svg>`},
+{tx:"3. عبر أرنوب النهر فوق الجسر الخشبي وهو يغني.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="170" fill="#fff"/><rect y="170" width="400" height="110" fill="#fff"/><path d="M80 190 Q200 120 320 190 L320 215 Q200 145 80 215 Z" fill="#fff"/><circle cx="80" cy="60" r="25" fill="#fff"/></svg>`},
+{tx:"4. ساعد أرنوب السلحفاة العجوز في جمع التوت البري.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="210" fill="#fff"/><rect y="210" width="400" height="70" fill="#fff"/><path d="M120 210 A80 70 0 0 1 280 210 Z" fill="#fff"/><circle cx="305" cy="195" r="20" fill="#fff"/></svg>`},
+{tx:"5. وجد أرنوب الجزرة الذهبية العملاقة تلمع تحت الشجرة.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><polygon points="160,100 240,100 200,250" fill="#fff"/><polygon points="170,60 200,100 230,60 200,80" fill="#fff"/></svg>`},
+{tx:"6. أقام أرنوب حفلة وتقاسم الجزرة مع أصدقائه. النهاية!",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="210" fill="#fff"/><rect y="210" width="400" height="70" fill="#fff"/><rect x="130" y="150" width="140" height="60" fill="#fff"/><rect x="150" y="110" width="100" height="40" fill="#fff"/><rect x="195" y="75" width="10" height="35" fill="#fff"/></svg>`}
+]},
+{id:"sea",t:"🐢 سلحوف في البحار",c:"SEA20",p:[
+{tx:"1. غاص سلحوف في البحر الأزرق لاستكشاف الشعب المرجانية.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><ellipse cx="200" cy="140" rx="70" ry="40" fill="#fff"/><polygon points="130,140 90,110 90,170" fill="#fff"/><circle cx="240" cy="130" r="5" fill="#222"/><circle cx="295" cy="95" r="12" fill="#fff"/></svg>`},
+{tx:"2. التقى سلحوف بالأخطبوط الظريف يلوح بأذرعه.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><circle cx="200" cy="100" r="45" fill="#fff"/><rect x="145" y="140" width="18" height="90" rx="9" fill="#fff"/><rect x="175" y="145" width="18" height="95" rx="9" fill="#fff"/><rect x="207" y="145" width="18" height="95" rx="9" fill="#fff"/><rect x="237" y="140" width="18" height="90" rx="9" fill="#fff"/></svg>`},
+{tx:"3. سبح سلحوف بجانب الحوت الأزرق الضخم.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><path d="M80 170 Q150 90 280 140 Q330 160 310 200 Q200 220 80 170 Z" fill="#fff"/><polygon points="80,170 50,140 55,200" fill="#fff"/></svg>`},
+{tx:"4. وجد الأصدقاء نجمة البحر اللامعة فوق الصخرة.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><polygon points="200,40 235,115 315,125 255,180 270,255 200,215 130,255 145,180 85,125 165,115" fill="#fff"/></svg>`},
+{tx:"5. في قاع البحر اكتشفوا صندوق كنز مليء باللآلئ.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="220" fill="#fff"/><rect y="220" width="400" height="60" fill="#fff"/><rect x="120" y="130" width="160" height="90" fill="#fff"/><path d="M120 130 A80 50 0 0 1 280 130 Z" fill="#fff"/></svg>`},
+{tx:"6. عاد سلحوف لمنزله سعيداً بأجمل مغامرة بحرية.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><path d="M130 210 C130 90 270 90 270 210 Z" fill="#fff"/><circle cx="200" cy="170" r="20" fill="#fff"/></svg>`}
+]},
+{id:"space",t:"🐘 فلفول في الفضاء",c:"SPACE20",p:[
+{tx:"1. بنى الفيل فلفول صاروخاً فضائياً لينطلق نحو النجوم.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><path d="M200 35 Q245 105 245 190 L155 190 Q155 105 200 35 Z" fill="#fff"/><polygon points="155,150 120,200 155,190" fill="#fff"/><polygon points="245,150 280,200 245,190" fill="#fff"/><circle cx="200" cy="120" r="22" fill="#fff"/></svg>`},
+{tx:"2. طار الصاروخ ومر بجانب القمر المبتسم في السماء.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><path d="M220 50 A85 85 0 1 0 220 230 A65 65 0 1 1 220 50 Z" fill="#fff"/><polygon points="280,85 290,110 315,110 295,125 302,150 280,135 258,150 265,125 245,110 270,110" fill="#fff"/></svg>`},
+{tx:"3. شاهد فلفول كوكب زحل الجميل وحلقاته الكبيرة.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><circle cx="200" cy="140" r="55" fill="#fff"/><ellipse cx="200" cy="140" rx="125" ry="22" fill="none" stroke-width="7"/></svg>`},
+{tx:"4. هبط فلفول على كوكب وقابل كائناً فضائياً لطيفاً.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="220" fill="#fff"/><rect y="220" width="400" height="60" fill="#fff"/><rect x="150" y="100" width="100" height="100" rx="40" fill="#fff"/><circle cx="180" cy="135" r="10" fill="#fff"/><circle cx="220" cy="135" r="10" fill="#fff"/></svg>`},
+{tx:"5. تبادل فلفول وصديقه الفضائي الهدايا والتقطا الصور.",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><ellipse cx="200" cy="150" rx="100" ry="30" fill="#fff"/><path d="M150 135 A50 45 0 0 1 250 135 Z" fill="#fff"/></svg>`},
+{tx:"6. عاد فلفول إلى كوكب الأرض بالسلامة. النهاية!",svg:`<svg viewBox="0 0 400 280"><rect width="400" height="280" fill="#fff"/><circle cx="200" cy="140" r="85" fill="#fff"/><path d="M150 100 Q180 110 170 140 Q150 160 130 130 Z" fill="#fff"/><path d="M220 120 Q260 110 255 160 Q225 170 220 120 Z" fill="#fff"/></svg>`}
+]}
+];
 
-    // قاعدة بيانات القصص (3 قصص × 6 صفحات)
-    const STORIES = [
-        {
-            id: "arnoob",
-            title: "🐰 أرنوب في الغابة",
-            code: "ARNOOB20",
-            price: "20 ج.م",
-            pages: [
-                {
-                    text: "1. في صباح مشمس، استيقظ أرنوب الصغير متحمساً للبحث عن الجزرة الذهبية في الغابة.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="220" fill="#fff"/><rect x="0" y="220" width="400" height="80" fill="#fff"/><circle cx="330" cy="60" r="30" fill="#fff"/><ellipse cx="180" cy="110" rx="12" ry="45" fill="#fff"/><ellipse cx="220" cy="110" rx="12" ry="45" fill="#fff"/><circle cx="200" cy="165" r="35" fill="#fff"/><ellipse cx="200" cy="230" rx="40" ry="45" fill="#fff"/><circle cx="188" cy="158" r="4" fill="#222"/><circle cx="212" cy="158" r="4" fill="#222"/><path d="M192 175 Q200 185 208 175" fill="none"/></svg>`
-                },
-                {
-                    text: "2. قابل أرنوب صديقته الفراشة الملونة التي أخبرته أن الجزرة خلف التل الكبير.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><ellipse cx="160" cy="130" rx="45" ry="30" fill="#fff"/><ellipse cx="240" cy="130" rx="45" ry="30" fill="#fff"/><ellipse cx="165" cy="180" rx="35" ry="25" fill="#fff"/><ellipse cx="235" cy="180" rx="35" ry="25" fill="#fff"/><rect x="193" y="100" width="14" height="100" rx="7" fill="#fff"/><path d="M195 100 Q175 70 165 80" fill="none"/><path d="M205 100 Q225 70 235 80" fill="none"/></svg>`
-                },
-                {
-                    text: "3. عبر أرنوب النهر الصغير فوق جسر من الخشب وهو يغني بسعادة.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="180" fill="#fff"/><path d="M0 180 Q200 150 400 180 L400 300 L0 300 Z" fill="#fff"/><path d="M80 200 Q200 130 320 200 L320 225 Q200 155 80 225 Z" fill="#fff"/><circle cx="90" cy="70" r="25" fill="#fff"/><path d="M40 180 L60 110 L80 180 Z" fill="#fff"/></svg>`
-                },
-                {
-                    text: "4. ساعد أرنوب السلحفاة العجوز في جمع التوت البري اللذيذ من الشجيرات.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="230" fill="#fff"/><rect x="0" y="230" width="400" height="70" fill="#fff"/><path d="M120 210 A80 70 0 0 1 280 210 Z" fill="#fff"/><circle cx="305" cy="195" r="20" fill="#fff"/><rect x="140" y="210" width="20" height="25" fill="#fff"/><rect x="240" y="210" width="20" height="25" fill="#fff"/><circle cx="200" cy="175" r="15" fill="#fff"/></svg>`
-                },
-                {
-                    text: "5. أخيراً! وجد أرنوب الجزرة الذهبية العملاقة تلمع تحت شجرة البلوط.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><polygon points="160,110 240,110 200,260" fill="#fff"/><path d="M200 110 L170 60 L190 70 L200 50 L210 70 L230 60 Z" fill="#fff"/><circle cx="110" cy="120" r="15" fill="#fff"/><circle cx="290" cy="140" r="15" fill="#fff"/></svg>`
-                },
-                {
-                    text: "6. أقام أرنوب حفلة كبيرة في الغابة وتقاسم الجزرة مع جميع أصدقائه. النهاية!",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="230" fill="#fff"/><rect x="0" y="230" width="400" height="70" fill="#fff"/><rect x="130" y="170" width="140" height="60" fill="#fff"/><rect x="150" y="130" width="100" height="40" fill="#fff"/><rect x="195" y="95" width="10" height="35" fill="#fff"/><ellipse cx="200" cy="85" rx="6" ry="10" fill="#fff"/></svg>`
-                }
-            ]
-        },
-        {
-            id: "sea",
-            title: "🐢 سلحوف في البحار",
-            code: "SEA20",
-            price: "20 ج.م",
-            pages: [
-                {
-                    text: "1. غاص سلحوف الصغير في أعماق البحر الأزرق لاستكشاف الشعب المرجانية.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><ellipse cx="200" cy="150" rx="70" ry="40" fill="#fff"/><polygon points="130,150 90,120 90,180" fill="#fff"/><circle cx="240" cy="140" r="5" fill="#222"/><circle cx="290" cy="110" r="10" fill="#fff"/><circle cx="310" cy="80" r="14" fill="#fff"/></svg>`
-                },
-                {
-                    text: "2. التقى سلحوف بالأخطبوط الظريف الذي يلوح بأذرعه الثمانية مرحباً.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><circle cx="200" cy="110" r="45" fill="#fff"/><path d="M160 145 Q120 200 100 240 L120 245 Q145 200 175 152 Z" fill="#fff"/><path d="M185 155 Q170 210 165 255 L185 255 Q195 210 200 155 Z" fill="#fff"/><path d="M215 155 Q230 210 235 255 L215 255 Q205 210 200 155 Z" fill="#fff"/><path d="M240 145 Q280 200 300 240 L280 245 Q255 200 225 152 Z" fill="#fff"/></svg>`
-                },
-                {
-                    text: "3. سبح سلحوف بجانب الحوت الأزرق الضخم الذي ينفث الماء عالياً.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><path d="M80 180 Q150 100 280 150 Q330 170 310 210 Q200 230 80 180 Z" fill="#fff"/><polygon points="80,180 50,150 55,210" fill="#fff"/><path d="M220 125 Q210 80 190 90" fill="none"/><path d="M225 125 Q235 80 255 90" fill="none"/></svg>`
-                },
-                {
-                    text: "4. وجد الأصدقاء نجمة البحر اللامعة تستريح فوق صخرة ناعمة.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><polygon points="200,50 235,125 315,135 255,190 270,265 200,225 130,265 145,190 85,135 165,125" fill="#fff"/></svg>`
-                },
-                {
-                    text: "5. في قاع البحر، اكتشفوا صندوق كنز قديم مليء باللآلئ اللامعة.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="240" fill="#fff"/><rect x="0" y="240" width="400" height="60" fill="#fff"/><rect x="120" y="150" width="160" height="90" fill="#fff"/><path d="M120 150 A80 50 0 0 1 280 150 Z" fill="#fff"/><rect x="190" y="140" width="20" height="25" fill="#fff"/></svg>`
-                },
-                {
-                    text: "6. عاد سلحوف إلى منزله سعيداً بعد أن قضى أجمل مغامرة في أعماق البحار.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><path d="M130 220 C130 100 270 100 270 220 Z" fill="#fff"/><circle cx="200" cy="180" r="20" fill="#fff"/><path d="M90 240 Q100 180 85 140" fill="none"/><path d="M310 240 Q300 180 315 140" fill="none"/></svg>`
-                }
-            ]
-        },
-        {
-            id: "space",
-            title: "🐘 فلفول في الفضاء",
-            code: "SPACE20",
-            price: "20 ج.م",
-            pages: [
-                {
-                    text: "1. بنى الفيل الصغير فلفول صاروخاً فضائياً كبيراً لينطلق نحو النجوم.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><path d="M200 40 Q245 110 245 200 L155 200 Q155 110 200 40 Z" fill="#fff"/><polygon points="155,160 120,210 155,200" fill="#fff"/><polygon points="245,160 280,210 245,200" fill="#fff"/><circle cx="200" cy="130" r="22" fill="#fff"/><polygon points="175,200 225,200 200,255" fill="#fff"/></svg>`
-                },
-                {
-                    text: "2. طار الصاروخ عالياً ومر بجانب القمر المبتسم في السماء المظلمة.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><path d="M220 60 A90 90 0 1 0 220 240 A70 70 0 1 1 220 60 Z" fill="#fff"/><polygon points="280,90 290,115 315,115 295,130 302,155 280,140 258,155 265,130 245,115 270,115" fill="#fff"/></svg>`
-                },
-                {
-                    text: "3. شاهد فلفول كوكب زحل الجميل وحولَه حلقات كبيرة تدور بانتظام.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><circle cx="200" cy="150" r="55" fill="#fff"/><ellipse cx="200" cy="150" rx="125" ry="25" transform="rotate(-20 200 150)" fill="none" stroke-width="8"/></svg>`
-                },
-                {
-                    text: "4. هبط فلفول على كوكب أخضر وقابل كائناً فضائياً لطيفاً له ثلاث عيون.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="240" fill="#fff"/><rect x="0" y="240" width="400" height="60" fill="#fff"/><rect x="150" y="110" width="100" height="100" rx="40" fill="#fff"/><circle cx="175" cy="145" r="10" fill="#fff"/><circle cx="200" cy="140" r="10" fill="#fff"/><circle cx="225" cy="145" r="10" fill="#fff"/><line x1="200" y1="110" x2="200" y2="75"/><circle cx="200" cy="70" r="8" fill="#fff"/></svg>`
-                },
-                {
-                    text: "5. تبادل فلفول وصديقه الفضائي الهدايا والتقطا صوراً تذكارية مع النجوم.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><ellipse cx="200" cy="160" rx="100" ry="30" fill="#fff"/><path d="M150 145 A50 45 0 0 1 250 145 Z" fill="#fff"/><circle cx="140" cy="160" r="7" fill="#fff"/><circle cx="200" cy="165" r="7" fill="#fff"/><circle cx="260" cy="160" r="7" fill="#fff"/></svg>`
-                },
-                {
-                    text: "6. عاد فلفول إلى كوكب الأرض بالسلامة وهو يحمل أجمل الذكريات الفضائية.",
-                    svg: `<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#fff"/><circle cx="200" cy="150" r="85" fill="#fff"/><path d="M150 110 Q180 120 170 150 Q150 170 130 140 Z" fill="#fff"/><path d="M220 130 Q260 120 255 170 Q225 180 220 130 Z" fill="#fff"/></svg>`
-                }
-            ]
-        }
-    ];
-
-    let currentStoryIdx = 0;
-    let currentPageIdx = 0;
-    let unlockedStories = JSON.parse(localStorage.getItem('unlocked_stories') || '[]');
-    let savedDrawings = JSON.parse(localStorage.getItem('saved_drawings') || '{}');
-
-    function init() {
-        renderStoriesNav();
-        renderColorPalette();
-        loadStory(0);
-    }
-
-    function renderStoriesNav() {
-        const nav = document.getElementById('storiesNav');
-        nav.innerHTML = STORIES.map((s, idx) => 
-            `<button class="story-btn ${idx === currentStoryIdx ? 'active' : ''}" onclick="loadStory(${idx})">${s.title}</button>`
-        ).join('');
-    }
-
-    function renderPagesNav() {
-        const nav = document.getElementById('pagesNav');
-        const story = STORIES[currentStoryIdx];
-        const isUnlocked = unlockedStories.includes(story.id) || unlockedStories.includes('VIP');
-        
-        nav.innerHTML = story.pages.map((_, idx) => {
-            const locked = idx >= 2 && !isUnlocked;
-            return `<button class="page-btn ${idx === currentPageIdx ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="loadPage(${idx})">${idx + 1}</button>`;
-        }).join('');
-    }
-
-    function renderColorPalette() {
-        const palette = document.getElementById('colorPalette');
-        palette.innerHTML = COLORS.map((c, idx) => 
-            `<div class="color-swatch ${idx === 0 ? 'active' : ''}" style="background:${c}; ${c==='#FFFFFF'?'border:1px solid #ccc;':''}" onclick="selectColor('${c}', this)"></div>`
-        ).join('');
-    }
-
-    function selectColor(color, el) {
-        selectedColor = color;
-        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
-        if(el) el.classList.add('active');
-    }
-
-    function setEraser() {
-        selectedColor = '#FFFFFF';
-        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
-    }
-
-    function loadStory(idx) {
-        currentStoryIdx = idx;
-        currentPageIdx = 0;
-        renderStoriesNav();
-        loadPage(0);
-    }
-
-    function loadPage(pageIdx) {
-        currentPageIdx = pageIdx;
-        renderPagesNav();
-        
-        const story = STORIES[currentStoryIdx];
-        const isUnlocked = unlockedStories.includes(story.id) || unlockedStories.includes('VIP');
-        const coloringArea = document.getElementById('coloringArea');
-        const lockOverlay = document.getElementById('lockOverlay');
-
-        if (pageIdx >= 2 && !isUnlocked) {
-            coloringArea.style.display = 'none';
-            lockOverlay.style.display = 'block';
-            document.getElementById('errorMsg').style.display = 'none';
-            document.getElementById('activationCode').value = '';
-            
-            const msg = encodeURIComponent(`مرحباً! أريد شراء كود تفعيل قصة "${story.title}" (أو الباقة الشاملة) من منصة التلوين.`);
-            document.getElementById('waLink').href = `https://wa.me{WHATSAPP_NUMBER}?text=${msg}`;
-        } else {
-            coloringArea.style.display = 'block';
-            lockOverlay.style.display = 'none';
-            
-       
+function init(){
+  document.getElementById('cPal').innerHTML=COLS.map((c,i)=>`<div class="col ${i==0?'active':''}" style="background:${c}" onclick="selCol('${c}',this)"></div>`).join('');
+  loadS(0);
+}
+function selCol(c,el){
+  curCol=c;
+  document.querySelectorAll('.col').forEach(x=>x.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+function loadS(i){
+  sIdx=i;pIdx=0;
+  document.getElementById('sNav').innerHTML=DATA.map((s,idx)=>`<button class="s-btn ${idx==sIdx?'active':''}" onclick="loadS(${idx})">${s.t}</button>`).join('');
+  loadP(0);
+}
+function loadP(i){
+  pIdx=i;
+  const s=DATA[sIdx],ok=unl.includes(s.id)||unl.includes('VIP');
+  document.getElementById('pNav').innerHTML=s.p.map((_,idx)=>`<button class="p-btn ${idx==pIdx?'active':''} ${idx>=2&&!ok?'locked':''}" onclick="loadP(${idx})">${idx+1}</button>`).join('');
+  if(i>=2&&!ok){
+    document.getElementById('cArea').style.display='none';
+    document.getElementById('lBox').style.display='block';
+    document.getElementById('err').style.display='none';
+    document.getElementById('wa').href=`https://wa.me{WA}?text=${encodeURIComponent('أريد شراء كود تفعيل قصة: '+s.t)}`;
+  }else{
+    document.getElementById('cArea').style.display='block';
+    document.getElementById('lBox').style.display='none';
+    const k=s.id+'_'+i;
+    document.getElementById('svgBox').innerHTML=sav[k]||s.p[i].svg;
+    document.getElementById('sTxt').innerText=s.p[i].tx;
+    document.querySelectorAll('#svgBox svg *').forEach(el=>{
+      el.onclick=function(){if(this.getAttribute('fill')!=='none'){this.setAttribute('fill',curCol);sav[k]=document.getElementById('svgBox').innerHTML;localStorage.setItem('sav',JSON.stringify(sav));}};
+    });
+  }
+}
+function rstPage(){delete sav[DATA[sIdx].id+'_'+pIdx];localStorage.setItem('sav',JSON.stringify(sav));loadP(pIdx);}
+function chkCode(){
+  const v=document.getElementById('cInp').value.trim().toUpperCase(),s=DATA[sIdx];
+  if(v===s.c||v===VIP){unl.push(v===VIP?'VIP':s.id);localStorage.setItem('unl',JSON.stringify(unl));loadP(pIdx);}
+  else document.getElementById('err').style.display='block';
+}
+function dlArt(){
+  const svg=document.querySelector('#svgBox svg'),xml=new XMLSerializer().serializeToString(svg);
+  const c=document.createElement('canvas'),ctx=c.getContext('2d'),img=new Image();
+  c.width=800;c.height=560;
+  img.onload=()=>{ctx.fillStyle="#fff";ctx.fillRect(0,0,800,560);ctx.drawImage(img,0,0,800,560);const a=document.createElement('a');a.download='art.png';a.href=c.toDataURL();a.click();};
+  img.src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(xml)));
+}
+init();
+</script>
+</body>
+</html>
